@@ -1,11 +1,10 @@
-automerge: false
+version: 3
 parallel_apply: true
 parallel_plan: true
 projects:
   - autoplan:
       enabled: false
       when_modified:
-        - "**/env_vars.yaml"
         - "*.hcl"
         - "*.tf*"
         - ../../../terragrunt.hcl
@@ -18,8 +17,37 @@ projects:
         - ../../../../terraform-modules/gcp-password/*.tf*
         - ../../../../terraform-modules/mymodule/*.tf*
         - ../../../../terraform-modules/dummy-output/*.tf*
-    dir: .
-version: 3
+    dir: terragrunt/dev/apps/dummy-output
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/my-service/*.tf*
+        - ../../../../terraform-modules/gcp-password/*.tf*
+        - ../../../../terraform-modules/mymodule/*.tf*
+    dir: terragrunt/dev/apps/my-service
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/aws-bucket-object/*.tf*
+    dir: terragrunt/dev/infra/aws-bucket-object
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/gcp-bucket-object/*.tf*
+    dir: terragrunt/dev/infra/gcp-bucket-object
+    workflow: terragrunt
 
 workflows:
   terragrunt:
