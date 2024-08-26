@@ -5,6 +5,7 @@ projects:
   - autoplan:
       enabled: false
       when_modified:
+        - "**/env_vars.yaml"
         - "*.hcl"
         - "*.tf*"
         - ../../../terragrunt.hcl
@@ -22,6 +23,7 @@ projects:
   - autoplan:
       enabled: false
       when_modified:
+        - "**/env_vars.yaml"
         - "*.hcl"
         - "*.tf*"
         - ../../../terragrunt.hcl
@@ -33,6 +35,7 @@ projects:
   - autoplan:
       enabled: false
       when_modified:
+        - "**/env_vars.yaml"
         - "*.hcl"
         - "*.tf*"
         - ../../../terragrunt.hcl
@@ -42,6 +45,7 @@ projects:
   - autoplan:
       enabled: false
       when_modified:
+        - "**/env_vars.yaml"
         - "*.hcl"
         - "*.tf*"
         - ../../../terragrunt.hcl
