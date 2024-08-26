@@ -2,20 +2,21 @@ automerge: false
 parallel_apply: true
 parallel_plan: true
 projects:
-- autoplan:
-    enabled: false
-    when_modified:
-    - '*.hcl'
-    - '*.tf*'
-    - ../../../terragrunt.hcl
-    - ../../infra/aws-bucket-object/terragrunt.hcl
-    - ../../../../terraform-modules/aws-bucket-object/*.tf*
-    - ../../infra/gcp-bucket-object/terragrunt.hcl
-    - ../../../../terraform-modules/gcp-bucket-object/*.tf*
-    - ../my-service/terragrunt.hcl
-    - ../../../../terraform-modules/my-service/*.tf*
-    - ../../../../terraform-modules/gcp-password/*.tf*
-    - ../../../../terraform-modules/mymodule/*.tf*
-    - ../../../../terraform-modules/dummy-output/*.tf*
-  dir: .
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "env_vars.yaml"
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../infra/aws-bucket-object/terragrunt.hcl
+        - ../../../../terraform-modules/aws-bucket-object/*.tf*
+        - ../../infra/gcp-bucket-object/terragrunt.hcl
+        - ../../../../terraform-modules/gcp-bucket-object/*.tf*
+        - ../my-service/terragrunt.hcl
+        - ../../../../terraform-modules/my-service/*.tf*
+        - ../../../../terraform-modules/gcp-password/*.tf*
+        - ../../../../terraform-modules/mymodule/*.tf*
+        - ../../../../terraform-modules/dummy-output/*.tf*
+    dir: .
 version: 3
