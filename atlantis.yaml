@@ -1,4 +1,4 @@
-automerge: false
+version: 3
 parallel_apply: true
 parallel_plan: true
 projects:
@@ -18,5 +18,82 @@ projects:
         - ../../../../terraform-modules/gcp-password/*.tf*
         - ../../../../terraform-modules/mymodule/*.tf*
         - ../../../../terraform-modules/dummy-output/*.tf*
-    dir: .
-version: 3
+    dir: terragrunt/dev/apps/dummy-output
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "**/env_vars.yaml"
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/my-service/*.tf*
+        - ../../../../terraform-modules/gcp-password/*.tf*
+        - ../../../../terraform-modules/mymodule/*.tf*
+    dir: terragrunt/dev/apps/my-service
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "**/env_vars.yaml"
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/aws-bucket-object/*.tf*
+    dir: terragrunt/dev/infra/aws-bucket-object
+    workflow: terragrunt
+  - autoplan:
+      enabled: false
+      when_modified:
+        - "**/env_vars.yaml"
+        - "*.hcl"
+        - "*.tf*"
+        - ../../../terragrunt.hcl
+        - ../../../../terraform-modules/gcp-bucket-object/*.tf*
+    dir: terragrunt/dev/infra/gcp-bucket-object
+    workflow: terragrunt
+
+workflows:
+  terragrunt:
+    plan:
+      steps:
+        - env:
+            name: TERRAGRUNT_TFPATH
+            command: 'echo "terraform${ATLANTIS_TERRAFORM_VERSION}"'
+        - env:
+            # Reduce Terraform suggestion output
+            name: TF_IN_AUTOMATION
+            value: "true"
+        - run:
+            # Allow for targetted plans/applies as not supported for Terraform wrappers by default
+            command: terragrunt plan -input=false $(printf '%s' $COMMENT_ARGS | sed 's/,/ /g' | tr -d '\\') -no-color -out $PLANFILE
+            output: hide
+        - run: |
+            terragrunt show $PLANFILE
+    apply:
+      steps:
+        - env:
+            name: TERRAGRUNT_TFPATH
+            command: 'echo "terraform${ATLANTIS_TERRAFORM_VERSION}"'
+        - env:
+            # Reduce Terraform suggestion output
+            name: TF_IN_AUTOMATION
+            value: "true"
+        - run: terragrunt apply -input=false $PLANFILE
+    import:
+      steps:
+        - env:
+            name: TERRAGRUNT_TFPATH
+            command: 'echo "terraform${DEFAULT_TERRAFORM_VERSION}"'
+        - env:
+            name: TF_VAR_author
+            command: 'git show -s --format="%ae" $HEAD_COMMIT'
+        # Allow for imports as not supported for Terraform wrappers by default
+        - run: terragrunt import -input=false $(printf '%s' $COMMENT_ARGS | sed 's/,/ /' | tr -d '\\')
+    state_rm:
+      steps:
+        - env:
+            name: TERRAGRUNT_TFPATH
+            command: 'echo "terraform${DEFAULT_TERRAFORM_VERSION}"'
+        # Allow for state removals as not supported for Terraform wrappers by default
+        - run: terragrunt state rm $(printf '%s' $COMMENT_ARGS | sed 's/,/ /' | tr -d '\\')
