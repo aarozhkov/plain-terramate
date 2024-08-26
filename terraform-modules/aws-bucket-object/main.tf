@@ -11,7 +11,7 @@ variable "bucket_name" {
 variable "content" {
   type        = string
   description = "The content of the object"
-  default     = "test-tf-cicd-object"
+  default     = "test-tf-cicd-object1"
 }
 
 
