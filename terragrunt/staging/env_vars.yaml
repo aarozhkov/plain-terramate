@@ -1,0 +1,7 @@
+aws_org_id: "533267147936"
+aws_region: "us-west-2"
+gcp_project: "dremio-service-staging"
+gcp_region: "us-west1"
+environment: "staging"
+bucket_name: "gh-plain-terragrunt-staging"
+name: "gh-plain-terragrunt-staging"
